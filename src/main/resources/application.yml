@@ -1,0 +1,51 @@
+server:
+  port: 8080  #tomcat的端口
+spring:
+  main:
+    allow-circular-references: true  # 加上这行实现mybatis的分页插件
+  datasource:
+    # mysql的驱动
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 数据库连接地址
+    url: jdbc:mysql://localhost:3306/angong?userSSL=true&useUnicode=true&characterEncoding=UTF8&serverTimezone=Asia/Shanghai
+    # 数据库用户名&密码：
+    username: root
+    password: ok
+  application:
+    name: springboot0528
+#指定分页插件的配置
+pagehelper:
+  helperDialect: mysql
+  reasonable: true
+  supportMethodsArguments: true
+  params: count=countSql
+# mybatis-plus
+mybatis-plus:
+  #设置实体类别名的包（修改） 重点
+  type-aliases-package: com.zsp.model.entity
+  #设置xml文件所在的位置(生成后，xml文件要放在对应的配置的位置处，xml文件应该复制到resources/xml下)  重点
+  mapper-locations: classpath:mappers/*.xml
+  configuration:
+    # 配置slq打印日志  重点
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 设置驼峰命名映射，默认是true
+    map-underscore-to-camel-case: true
+# 全局日志配置
+logging:
+  level:
+    org:
+      springdoc: debug
+    root: warn
+
+# swagger-ui custom path
+springdoc:
+  swagger-ui:
+    path : /swagger-ui.html
+
+user:
+  upload:
+    path: D:\images\imgs\
+  image:
+    path: D:\images\imgs\
+  host:
+    url: http://localhost:${server.port}

@@ -1,0 +1,26 @@
+
+#下面这些内容是为了让MyBatis映射
+#指定Mybatis的Mapper文件
+mybatis.mapper-locations=classpath:mappers/*xml
+#指定Mybatis的实体目录
+mybatis.type-aliases-package=com.zsp.mybatis.entity
+
+# 应用服务 WEB 访问端口
+server.port=8080
+
+mybatis-plus 构建方式
+（1）创建实体类,加入
+@TableName("表名") 也就是说，实体类---表
+@TableId("列名")  确定主键列
+
+（2）创建Mapper接口，继承自BaseMapper
+
+(3)创建对应的Service接口，继承自IService接口
+（4）创建对应的ServiceImpl类，继承自ServiceImpl<Mapper类，实体类> 实现自定义对应的Service接口
+（5）创建对应的控制器**Controller，自动注入，对应的Service接口
+
+// 编码测试
+
+
+// 加入swargger，自动生成API
+
